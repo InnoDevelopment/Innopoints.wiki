@@ -95,4 +95,16 @@ Body request parameters:
     commentary: ''
   }
 }
+
+Response:
 ```
+{
+  result: {
+    _id: 123 // id of application
+  },
+  status: 'ok'
+}
+```
+
+### GetAllUserApplications
+
