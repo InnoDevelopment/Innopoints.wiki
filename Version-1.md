@@ -1,4 +1,4 @@
-# GetAccountInfo
+GetAccountInfo
 Get information about innopoints account. For now it returns _owner_ and _points amount_.
 
 |Method | Address|
