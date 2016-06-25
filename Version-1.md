@@ -240,6 +240,7 @@ Link to download a file
 
 ### UpdateApplication
 It is not possible to change type of application and therefore parameters corresponding to another type of application
+
 |Method | Address|
 |---|---|
 |PUT|/points/api/v1/accounts/:user_token/applications/:application_id|
