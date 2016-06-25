@@ -115,9 +115,7 @@ Response:
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |user_token|String|true|Authorization token of the account|
-|---|---|---|---|
 |skip|Integer|false|number of applications to skip|
-|---|---|---|---|
 |limit|Integer|false|total number of applications to return|
 
 Response:
