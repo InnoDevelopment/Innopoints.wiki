@@ -3,7 +3,7 @@ Get information about innopoints account. For now it returns _owner_ and _points
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/<user_token>|
+|GET|/points/api/v1/accounts/:user_token|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
