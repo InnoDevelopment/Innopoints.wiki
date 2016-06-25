@@ -24,7 +24,7 @@ Create new account in Innopoints system
 
 |Method | Address|
 |---|---|
-|POST|/points/api/v1/accounts/<user_token>|
+|POST|/points/api/v1/accounts/:user_token|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -44,7 +44,7 @@ Response:
 
 |Method | Address|
 |---|---|
-|POST|/points/api/v1/accounts/<user_token>/applications|
+|POST|/points/api/v1/accounts/:user_token/applications|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -110,7 +110,7 @@ Response:
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/<user_token>/applications|
+|GET|/points/api/v1/accounts/:user_token/applications|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -142,16 +142,13 @@ Response:
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/<user_token>/applications/<status>|
+|GET|/points/api/v1/accounts/:user_token/applications/:status|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |user_token|String|true|Authorization token of the account|
-|---|---|---|---|
 |skip|Integer|false|number of applications to skip|
-|---|---|---|---|
 |limit|Integer|false|total number of applications to return|
-|---|---|---|---|
 |status|String|true|Can be 'in_process', 'rejected', 'rework', 'approved'|
 
 Response:
@@ -178,12 +175,11 @@ Response:
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/<user_token>/applications/<application_id>|
+|GET|/points/api/v1/accounts/:user_token/applications/:application_id|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |user_token|String|true|Authorization token of the account|
-|---|---|---|---|
 |application_id|String|true|Id of application|
 
 Response:
@@ -232,28 +228,25 @@ Response:
 Link to download a file
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/<user_token>/applications/<application_id>/files/<file_id>|
+|GET|/points/api/v1/accounts/:user_token/applications/:application_id/files/:file_id|
 
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |user_token|String|true|Authorization token of the account|
-|---|---|---|---|
 |application_id|String|true|Id of application|
-|---|---|---|---|
 |file_id|String|true|Id of file|
 
 ### UpdateApplication
 It is not possible to change type of application and therefore parameters corresponding to another type of application
 |Method | Address|
 |---|---|
-|PUT|/points/api/v1/accounts/<user_token>/applications/<application_id>|
+|PUT|/points/api/v1/accounts/:user_token/applications/:application_id|
 
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |user_token|String|true|Authorization token of the account|
-|---|---|---|---|
 |application_id|String|true|Id of application|
 
 Body parameters:
