@@ -226,6 +226,7 @@ Response:
 
 ### GetFile
 Link to download a file
+
 |Method | Address|
 |---|---|
 |GET|/points/api/v1/accounts/:user_token/applications/:application_id/files/:file_id|
