@@ -95,7 +95,7 @@ Body request parameters:
     commentary: ''
   }
 }
-
+```
 Response:
 ```
 {
@@ -108,3 +108,194 @@ Response:
 
 ### GetAllUserApplications
 
+|Method | Address|
+|---|---|
+|GET|/points/api/v1/accounts/<user_token>/applications|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|---|---|---|---|
+|skip|Integer|false|number of applications to skip|
+|---|---|---|---|
+|limit|Integer|false|total number of applications to return|
+
+Response:
+
+```
+{
+  result: [
+    {
+      _id: 1, // id of application
+      author: 1 // id of user in accounts microservice
+      type: 'personal',
+      status: 'in_process',
+      creation_date: '2016-06-24 11:03:01 UTC'
+    },
+    {
+      ...
+    }
+  ],
+  status: 'ok'
+}
+```
+
+### GetUserApplicationsWithParticularStatus
+
+|Method | Address|
+|---|---|
+|GET|/points/api/v1/accounts/<user_token>/applications/<status>|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|---|---|---|---|
+|skip|Integer|false|number of applications to skip|
+|---|---|---|---|
+|limit|Integer|false|total number of applications to return|
+|---|---|---|---|
+|status|String|true|Can be 'in_process', 'rejected', 'rework', 'approved'|
+
+Response:
+
+```
+{
+  result: [
+    {
+      _id: 1, // id of application
+      author: 1 // id of user in accounts microservice
+      type: 'personal',
+      status: 'in_process',
+      creation_date: '2016-06-24 11:03:01 UTC'
+    },
+    {
+      ...
+    }
+  ],
+  status: 'ok'
+}
+```
+
+### GetParticularUserApplication
+
+|Method | Address|
+|---|---|
+|GET|/points/api/v1/accounts/<user_token>/applications/<application_id>|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|---|---|---|---|
+|application_id|String|true|Id of application|
+
+Response:
+
+```
+{
+  result: {
+    "status": "ok",
+    "result": {
+        "type": "personal",
+        "personal": {
+            "work": {
+                "activity": {
+                    "_id": "576a9dcc9c05411ca409cc88",
+                    "title": "Волонтер мероприятия",
+                    "type": "hourly",
+                    "category": {
+                        "_id": "some id",
+                        "title": "Волонтерство"
+                    },
+                    "price": 100
+                },
+                "amount": 3,
+                "total_price": 300
+            }
+        },
+        "group": null,
+        "files": [
+            {
+                "filename": "file.jpg",
+                "type": "image/jpeg",
+                "_id": "576d13650000000000000000.jpg",
+                "download_link": "/points/api/v1/accounts/test/applications/576d13650000000000000000/files/576d13650000000000000000.jpg"
+            }
+        ],
+        "commentary": "Some comment",
+        "creation_date": "2016-06-24 11:03:01 UTC",
+        "status": "in_process",
+        "_id": "576d13650000000000000000"
+    }
+  }
+}
+```
+
+### GetFile
+Link to download a file
+|Method | Address|
+|---|---|
+|GET|/points/api/v1/accounts/<user_token>/applications/<application_id>/files/<file_id>|
+
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|---|---|---|---|
+|application_id|String|true|Id of application|
+|---|---|---|---|
+|file_id|String|true|Id of file|
+
+### UpdateApplication
+It is not possible to change type of application and therefore parameters corresponding to another type of application
+|Method | Address|
+|---|---|
+|PUT|/points/api/v1/accounts/<user_token>/applications/<application_id>|
+
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|---|---|---|---|
+|application_id|String|true|Id of application|
+
+Body parameters:
+```
+{
+      personal: {
+          work: {
+              activity: {
+                  _id: '576a9dcc9c05411ca409cc88',
+                  title: 'Волонтер мероприятия',
+                  type: 'permanent',
+                  category: {
+                    _id: 'some id',
+                    title: 'Волонтерство'
+                  },
+                  price: 100
+              },
+              amount: 4, # null for permanent activity
+              total_price: 400
+          }
+      },
+      group: nil,
+      files: [
+          {
+              filename: 'newfile.jpg',
+              tempfile: '#<Tempfile:/tmp/RackMultipart20160624-29189-m0ztz3.jpg>',
+              type: 'image/jpeg',
+              head: 'Content-Disposition: form-data; name=\"test_file\"; filename=\"weather-1.jpg\"\r\nContent-Type: image/jpeg\r\n"'
+          }
+      ],
+      commentary: 'Some new comment'
+  }
+}
+```
+Response:
+```
+{
+  result: {
+    _id: 123 // Application id
+  },
+  status: 'ok'
+}
+```
