@@ -12,8 +12,9 @@ Response:
 ``` 
 {
   result: {
-    owner: id // id of user account in accounts microservice
-    points_amount: 100
+    owner: id, // id of user account in accounts microservice
+    type: '', // student/admin
+    points_amount: 100 // only for students
   },
   status: 'ok'
 }
