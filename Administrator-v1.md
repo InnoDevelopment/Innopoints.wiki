@@ -93,3 +93,75 @@ Get list of applications with particular status
 |admin_token|Integer|true|administrator token in accounts microservice|
 |status|String|true|Can be _in_process_, _rework_, _approved_, _rejected_ |
 
+Response:
+```
+{
+    "status": "ok",
+    "result": [
+        {
+            "_id": "577f604d0000000000000000",
+            "author": {
+                "id": "5777b5cb9c054113671c1d1d",
+                "uis_id": 1
+            },
+            "type": "personal",
+            "status": "approved",
+            "creation_date": "2016-07-08 08:11:57 UTC"
+        },
+        {
+
+        }
+    ]
+}
+```
+
+### CreateApplication
+For administrator it is possible to create only _group_ type of application!
+
+|Method | Address|
+|---|---|
+|post|/points/api/v1/admin/:admin_token/applications|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|admin_token|Integer|true|administrator token in accounts microservice|
+
+Body parameters:
+```
+{
+  application: {
+    type: 'group', // Can be only group for administrators.
+    // If type = 'group' then 'personal' field equals null
+    personal: null,
+    group: {
+      work: [
+        {
+          // The same as for personal
+        },
+        {
+          ...
+        }
+      ]
+    },
+    files: [  // Empty or contains files
+      {
+        filename: 'weather-1.jpg',
+        tempfile: '#<Tempfile:/tmp/RackMultipart20160624-29189-m0ztz3.jpg>',
+        type: 'image/jpeg',
+        head: 'Content-Disposition: form-data; name=\"test_file\"; filename=\"weather-1.jpg\"\r\nContent-Type: image/jpeg\r\n"'
+      }
+    ],
+    comment: ''
+  }
+}
+```
+Reponse:
+```
+{
+    "status": "ok",
+    "result": {
+        "_id": "577f6b7c0000000000000000"
+    }
+}
+```
+
