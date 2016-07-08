@@ -265,6 +265,7 @@ Response:
 ```
 
 ### ChangeApplicationStatus
+It is possible to change status of _in_process_ application
 
 |Method | Address|
 |---|---|
