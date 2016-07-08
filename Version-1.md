@@ -6,6 +6,10 @@ Get list of all activities.
 |---|---|
 |GET|/points/api/v1/activities|
 
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|skip|Integer|false|number of records to skip|
+|limit|Integer|false|number of records to limit|
 Response:
 ```
 {
@@ -26,6 +30,67 @@ Response:
         }
     ]
   }
+```
+### GetActivitiesInCategory
+Get activities which belong to some category
+
+|Method | Address|
+|---|---|
+|GET|/points/api/v1/activities/:category_id|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|category_id|String|true|Id of category|
+|skip|Integer|false|number of records to skip|
+|limit|Integer|false|number of records to limit|
+Response:
+```
+  {
+    "status": "ok",
+    "result": [
+        {
+            "_id": "576e87479c0541471c395a97",
+            "title": "Участие в соревновании",
+            "type": "permanent",
+            "category": {
+                "_id": "576e87479c0541471c395a94",
+                "title": "Спортивное направление"
+            },
+            "price": 100
+        },
+        {
+
+        }
+    ]
+  }
+```
+
+### GetCategories
+Get list of categories
+
+|Method | Address|
+|---|---|
+|GET|/points/api/v1/categories|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|skip|Integer|false|number of records to skip|
+|limit|Integer|false|number of records to limit|
+
+Response:
+```
+{
+  "status": "ok",
+  "result": [
+        {
+            "_id": "576e87479c0541471c395a94",
+            "title": "Спортивное направление"
+        },
+        {
+
+        }
+  ]
+}
 ```
 
 ### GetAccountInfo
