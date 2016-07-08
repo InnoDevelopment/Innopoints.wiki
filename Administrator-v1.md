@@ -8,7 +8,7 @@ Get list of accounts
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
-|admin_token|Integer|true|administrator token in accounts microservice|
+|admin_token|String|true|administrator token in accounts microservice|
 |skip|Integer|false|number of records to skip|
 |limit|Integer|false|number of records to limit|
 Response:
@@ -37,8 +37,8 @@ Get info about account
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
-|admin_token|Integer|true|administrator token in accounts microservice|
-|account_id|Integer|true|id of user account in innopoints microservice|
+|admin_token|String|true|administrator token in accounts microservice|
+|account_id|String|true|id of user account in innopoints microservice|
 
 Response:
 ```
@@ -61,8 +61,8 @@ Update innopoints account. For now it is possible to update only _points amount_
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
-|admin_token|Integer|false|administrator token in accounts microservice|
-|account_id|Integer|false|id of user account in innopoints microservice|
+|admin_token|String|true|administrator token in accounts microservice|
+|account_id|String|true|id of user account in innopoints microservice|
 
 Body parameters:
 ```
@@ -90,7 +90,7 @@ Get list of applications with particular status
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
-|admin_token|Integer|true|administrator token in accounts microservice|
+|admin_token|String|true|administrator token in accounts microservice|
 |status|String|true|Can be _in_process_, _rework_, _approved_, _rejected_ |
 
 Response:
@@ -124,7 +124,7 @@ For administrator it is possible to create only _group_ type of application!
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
-|admin_token|Integer|true|administrator token in accounts microservice|
+|admin_token|String|true|administrator token in accounts microservice|
 
 Body parameters:
 ```
