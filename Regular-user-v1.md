@@ -388,3 +388,50 @@ Response:
   status: 'ok'
 }
 ```
+
+### SendForApproval
+Only for applications with status _rework_
+
+|Method | Address|
+|---|---|
+|PUT|/points/api/v1/accounts/:user_token/applications/:application_id/approve|
+
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|application_id|String|true|Id of application|
+
+Response:
+```
+{
+  status: 'ok',
+  result: {
+    description: 'APPLICATION IS SENT TO APPROVAL'
+  }
+}
+```
+
+### DeleteApplication
+Only for applications with status _in_process_ or _rework_
+
+
+|Method | Address|
+|---|---|
+|DELETE|/points/api/v1/accounts/:user_token/applications/:application_id|
+
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|application_id|String|true|Id of application|
+
+Response:
+```
+{
+  status: 'ok',
+  result: {
+    description: 'Application was deleted'
+  }
+}
+```
