@@ -120,7 +120,7 @@ For administrator it is possible to create only _group_ type of application!
 
 |Method | Address|
 |---|---|
-|post|/points/api/v1/admin/:admin_token/applications|
+|POST|/points/api/v1/admin/:admin_token/applications|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -161,6 +161,127 @@ Reponse:
     "status": "ok",
     "result": {
         "_id": "577f6b7c0000000000000000"
+    }
+}
+```
+
+### GetApplication
+
+|Method | Address|
+|---|---|
+|GET|/points/api/v1/admin/:admin_token/accounts/:account_id/applications/:application_id|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|admin_token|String|true|administrator token in accounts microservice|
+|application_id|String|true|id of an application|
+
+Response:
+```
+{
+    "status": "ok",
+    "result": {
+        "type": "personal",
+        "personal": {
+            "work": {
+                "activity": {
+                    "_id": "576e87479c0541471c395a97",
+                    "title": "Первое место",
+                    "type": "permanent",
+                    "category": {
+                        "_id": "576e87479c0541471c395a00",
+                        "title": "Sport"
+                    },
+                    "price": 100
+                },
+                "amount": null
+            }
+        },
+        "group": null,
+        "files": [],
+        "comment": "Some comment",
+        "author": 1,
+        "creation_date": "2016-07-08 08:11:57 UTC",
+        "status": "rejected",
+        "_id": "577f604d0000000000000000"
+    }
+}
+```
+
+### UpdateApplication
+It is not possible to update type of the application.
+
+|Method | Address|
+|---|---|
+|PUT|/points/api/v1/admin/:admin_token/accounts/:account_id/applications/:application_id|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|admin_token|String|true|administrator token in accounts microservice|
+|application_id|String|true|id of an application|
+
+Body parameters:
+```
+{
+  application: {
+        personal: {
+            work: {
+                activity: {
+                    _id: '576a9dcc9c05411ca409cc88',
+                    title: 'Волонтер мероприятия',
+                    type: 'hourly',
+                    category: {
+                      _id: 'some id',
+                      title: 'Волонтерство'
+                    },
+                    price: 100
+                },
+                amount: 4, # null for permanent activity
+            }
+        },
+        group: null,
+        files: [
+            {
+                filename: 'newfile.jpg',
+                tempfile: '#<Tempfile:/tmp/RackMultipart20160624-29189-m0ztz3.jpg>',
+                type: 'image/jpeg',
+                head: 'Content-Disposition: form-data; name=\"test_file\"; filename=\"weather-1.jpg\"\r\nContent-Type: image/jpeg\r\n"'
+            }
+        ],
+        comment: 'Some new comment'
+    }
+  }
+}
+```
+
+Response:
+```
+{
+  result: {
+    _id: 123 // Application id
+  },
+  status: 'ok'
+}
+```
+
+### ChangeApplicationStatus
+
+|Method | Address|
+|---|---|
+|PUT|/points/api/v1/admin/:admin_token/accounts/:account_id/applications/:application_id/:action|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|admin_token|String|true|administrator token in accounts microservice|
+|application_id|String|true|id of an application|
+|action|String|true|Can be _reject_, _approve_, _to_rework_ |
+
+Response:
+```
+{
+    "status": "ok",
+    "result": {
+        "_id": "577f6bef0000000000000000"
     }
 }
 ```
