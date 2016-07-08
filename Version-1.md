@@ -1,3 +1,33 @@
+## Regular user methods
+### GetActivities
+Get list of all activities.
+
+|Method | Address|
+|---|---|
+|GET|/points/api/v1/activities|
+
+Response:
+```
+{
+    "status": "ok",
+    "result": [
+        {
+            "_id": "576e87479c0541471c395a97",
+            "title": "Участие в соревновании",
+            "type": "permanent",
+            "category": {
+                "_id": "576e87479c0541471c395a94",
+                "title": "Спортивное направление"
+            },
+            "price": 100
+        },
+        {
+
+        }
+    ]
+  }
+```
+
 ### GetAccountInfo
 Get information about innopoints account. For now it returns _owner_ and _points amount_.
 
