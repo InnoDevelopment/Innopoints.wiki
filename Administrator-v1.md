@@ -4,7 +4,7 @@ Get list of accounts
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/admin/:admin_token/accounts|
+|GET|/api/v1/points/admin/:admin_token/accounts|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -33,7 +33,7 @@ Get info about account
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/admin/:admin_token/accounts/:account_id|
+|GET|/api/v1/points/admin/:admin_token/accounts/:account_id|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -57,7 +57,7 @@ Update innopoints account. For now it is possible to update only _points amount_
 
 |Method | Address|
 |---|---|
-|PUT|/points/api/v1/admin/:admin_token/accounts/:account_id|
+|PUT|/api/v1/points/admin/:admin_token/accounts/:account_id|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -86,7 +86,7 @@ Get list of applications with particular status
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/admin/:admin_token/applications/:status|
+|GET|/api/v1/points/admin/:admin_token/applications/:status|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -120,7 +120,7 @@ For administrator it is possible to create only _group_ type of application!
 
 |Method | Address|
 |---|---|
-|POST|/points/api/v1/admin/:admin_token/applications|
+|POST|/api/v1/points/admin/:admin_token/applications|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -169,7 +169,7 @@ Reponse:
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/admin/:admin_token/accounts/:account_id/applications/:application_id|
+|GET|/api/v1/points/admin/:admin_token/accounts/:account_id/applications/:application_id|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -213,7 +213,7 @@ It is not possible to update type of the application.
 
 |Method | Address|
 |---|---|
-|PUT|/points/api/v1/admin/:admin_token/accounts/:account_id/applications/:application_id|
+|PUT|/api/v1/points/admin/:admin_token/accounts/:account_id/applications/:application_id|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -269,7 +269,7 @@ It is possible to change status of _in_process_ application
 
 |Method | Address|
 |---|---|
-|PUT|/points/api/v1/admin/:admin_token/accounts/:account_id/applications/:application_id/:action|
+|PUT|/api/v1/points/admin/:admin_token/accounts/:account_id/applications/:application_id/:action|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
