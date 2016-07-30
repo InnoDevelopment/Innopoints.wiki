@@ -4,7 +4,7 @@ Get list of all activities.
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/activities|
+|GET|/api/v1/points/activities|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -36,7 +36,7 @@ Get activities which belong to some category
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/activities/:category_id|
+|GET|/api/v1/points/activities/:category_id|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -70,7 +70,7 @@ Get list of categories
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/categories|
+|GET|/api/v1/points/categories|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -98,7 +98,7 @@ Get information about innopoints account. For now it returns _owner_ and _points
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/:user_token|
+|GET|/api/v1/points/accounts/:user_token|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -120,7 +120,7 @@ Create new account in Innopoints system
 
 |Method | Address|
 |---|---|
-|POST|/points/api/v1/accounts/:user_token|
+|POST|/api/v1/points/accounts/:user_token|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -140,7 +140,7 @@ Response:
 
 |Method | Address|
 |---|---|
-|POST|/points/api/v1/accounts/:user_token/applications|
+|POST|/api/v1/points/accounts/:user_token/applications|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -206,7 +206,7 @@ Response:
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/:user_token/applications|
+|GET|/api/v1/points/accounts/:user_token/applications|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -238,7 +238,7 @@ Response:
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/:user_token/applications/:status|
+|GET|/api/v1/points/accounts/:user_token/applications/:status|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -271,7 +271,7 @@ Response:
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/:user_token/applications/:application_id|
+|GET|/api/v1/points/accounts/:user_token/applications/:application_id|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
@@ -325,7 +325,7 @@ Link to download a file
 
 |Method | Address|
 |---|---|
-|GET|/points/api/v1/accounts/:user_token/applications/:application_id/files/:file_id|
+|GET|/api/v1/points/accounts/:user_token/applications/:application_id/files/:file_id|
 
 
 |Url parameter|Type|Required|Description|
@@ -339,7 +339,7 @@ It is not possible to change type of application and therefore parameters corres
 
 |Method | Address|
 |---|---|
-|PUT|/points/api/v1/accounts/:user_token/applications/:application_id|
+|PUT|/api/v1/points/accounts/:user_token/applications/:application_id|
 
 
 |Url parameter|Type|Required|Description|
@@ -394,7 +394,7 @@ Only for applications with status _rework_
 
 |Method | Address|
 |---|---|
-|PUT|/points/api/v1/accounts/:user_token/applications/:application_id/approve|
+|PUT|/api/v1/points/accounts/:user_token/applications/:application_id/approve|
 
 
 |Url parameter|Type|Required|Description|
@@ -418,7 +418,7 @@ Only for applications with status _in_process_ or _rework_
 
 |Method | Address|
 |---|---|
-|DELETE|/points/api/v1/accounts/:user_token/applications/:application_id|
+|DELETE|/api/v1/points/accounts/:user_token/applications/:application_id|
 
 
 |Url parameter|Type|Required|Description|
