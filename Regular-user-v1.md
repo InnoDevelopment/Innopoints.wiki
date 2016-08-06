@@ -172,8 +172,20 @@ Body request parameters:
     },
     group: {
       work: [
-        {
-          // The same as for personal
+             {
+        actor: 1, // id of user in accounts microservice  
+        activity: { 
+            _id: '576a9dcc9c05411ca409cc88',
+            title: 'Волонтер мероприятия',
+            type: 'hourly', 
+            category: {
+                _id: '576a9dcc9c05411ca213112',
+                title: 'Волонтерство'
+            },
+            price: 100
+        },
+        amount: 3, # null for permanent activities
+        total_price: 300
         },
         {
           ...
