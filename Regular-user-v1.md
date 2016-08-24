@@ -1,4 +1,37 @@
 ## Regular user methods
+### GetItems
+Get list of all items.
+
+|Method | Address|
+|---|---|
+|GET|/api/v1/points/shop/items|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|skip|Integer|false|number of records to skip|
+|limit|Integer|false|number of records to limit|
+|fields|String|false|Fields to sort. Can be 'title', 'price' or both separated by comma. Default 'title'|
+|order||false|Can be 'ASC' or 'DESC'. Default 'ASC'|
+Response:
+```
+{
+    "status": "ok",
+    "result": [
+        {
+            "id": 3,
+            "title": "Рубашка поло",
+            "price": 900,
+            "image_link": "/public/items/3.jpg",
+            "category": {
+                "id": 1,
+                "title": "Одежда"
+            }
+        }
+    ]
+}
+```
+
+
 ### GetActivities
 Get list of all activities.
 
