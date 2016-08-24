@@ -11,7 +11,7 @@ Get list of all items.
 |skip|Integer|false|number of records to skip|
 |limit|Integer|false|number of records to limit|
 |fields|String|false|Fields to sort. Can be _title_, _price_ or both separated by comma. Default _title_|
-|order||false|Can be _ASC_ or _DESC_. Default _ASC_|
+|order|String|false|Can be _ASC_ or _DESC_. Default _ASC_|
 Response:
 ```
 {
@@ -31,6 +31,97 @@ Response:
 }
 ```
 
+### GetItemsInCategory
+Get list of items in one category.
+
+|Method | Address|
+|---|---|
+|GET|/api/v1/points/shop/items/category/:category_id|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|skip|Integer|false|number of records to skip|
+|limit|Integer|false|number of records to limit|
+|fields|String|false|Fields to sort. Can be _title_, _price_ or both separated by comma. Default _title_|
+|order|String|false|Can be _ASC_ or _DESC_. Default _ASC_|
+|category_id|Integer|true|Id of a category|
+
+Response:
+```
+{
+    "status": "ok",
+    "result": [
+        {
+            "id": 3,
+            "title": "Рубашка поло",
+            "price": 900,
+            "image_link": "/public/items/3.jpg",
+            "category": {
+                "id": 1,
+                "title": "Одежда"
+            }
+        }
+    ]
+}
+```
+
+### GetItem
+Get info about an item.
+
+|Method | Address|
+|---|---|
+|GET|/api/v1/points/shop/items/:item_id|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|item_id|Integer|true|Id of an item|
+
+Response:
+```
+{
+    "status": "ok",
+    "result": {
+        "combinations": {
+            "{\"Размер\"=>\"S\", \"Цвет\"=>\"Черный\"}": {
+                "id": 3,
+                "in_stock": true
+            },
+            "{\"Размер\"=>\"M\", \"Цвет\"=>\"Черный\"}": {
+                "id": 4,
+                "in_stock": true
+            },
+            "{\"Размер\"=>\"S\", \"Цвет\"=>\"Желтый\"}": {
+                "id": 5,
+                "in_stock": true
+            },
+            "{\"Размер\"=>\"M\", \"Цвет\"=>\"Желтый\"}": {
+                "id": 6,
+                "in_stock": true
+            }
+        },
+        "id": 3,
+        "price": 900,
+        "possible_joint_purchase": false,
+        "max_buyers": 3, // absent if possible_joint_purchase = false
+        "options": [
+            {
+                "title": "Размер",
+                "values": [
+                    "M",
+                    "S"
+                ]
+            },
+            {
+                "title": "Цвет",
+                "values": [
+                    "Черный",
+                    "Желтый"
+                ]
+            }
+        ]
+    }
+}
+```
 
 ### GetActivities
 Get list of all activities.
