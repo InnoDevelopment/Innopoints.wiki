@@ -10,8 +10,8 @@ Get list of all items.
 |---|---|---|---|
 |skip|Integer|false|number of records to skip|
 |limit|Integer|false|number of records to limit|
-|fields|String|false|Fields to sort. Can be 'title', 'price' or both separated by comma. Default 'title'|
-|order||false|Can be 'ASC' or 'DESC'. Default 'ASC'|
+|fields|String|false|Fields to sort. Can be _title_, _price_ or both separated by comma. Default _title_|
+|order||false|Can be _ASC_ or _DESC_. Default _ASC_|
 Response:
 ```
 {
