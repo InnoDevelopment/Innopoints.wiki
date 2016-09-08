@@ -492,6 +492,17 @@ Link to download a file
 |---|---|
 |GET|/api/v1/points/accounts/:user_token/files/:file_id|
 
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|file_id|Integer|true|Id of file|
+
+### DeleteFile
+Link to delete a file
+
+|Method | Address|
+|---|---|
+|DELETE|/api/v1/points/accounts/:user_token/files/:file_id|
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
