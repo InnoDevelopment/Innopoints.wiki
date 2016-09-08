@@ -15,19 +15,68 @@ Get list of all items.
 Response:
 ```
 {
-    "status": "ok",
-    "result": [
-        {
-            "id": 3,
-            "title": "Рубашка поло",
-            "price": 900,
-            "image_link": "/public/items/3.jpg",
-            "category": {
-                "id": 1,
-                "title": "Одежда"
-            }
+  "status": "ok",
+  "result": [
+    {
+      "id": 5,
+      "quantity": 0,
+      "category": {
+        "id": 2,
+        "title": "Food"
+      },
+      "title": "Pizza",
+      "image_link": "/public/items/5.jpg",
+      "price": 500,
+      "possible_joint_purchase": true,
+      "max_buyers": 2, // absent if "possible_joint_purchase" == false
+      "options": null
+    },
+    {
+      "combinations": { // Absent if 'options' == null
+        "{\"Size\"=>\"S\", \"Colour\"=>\"Black\"}": {
+          "id": 1,
+          "quantity": 2
+        },
+        "{\"Size\"=>\"M\", \"Colour\"=>\"Black\"}": {
+          "id": 2,
+          "quantity": 2
+        },
+        "{\"Size\"=>\"S\", \"Colour\"=>\"Yellow\"}": {
+          "id": 3,
+          "quantity": 2
+        },
+        "{\"Size\"=>\"M\", \"Colour\"=>\"Yellow\"}": {
+          "id": 4,
+          "quantity": 2
         }
-    ]
+      },
+      "category": {
+        "id": 1,
+        "title": "Clothes"
+      },
+      "title": "Polo shirt",
+      "image_link": "/public/items/1.jpg",
+      "id": 1,
+      "price": 900,
+      "possible_joint_purchase": false,
+      "options": [
+        {
+          "title": "Size",
+          "values": [
+            "M",
+            "S"
+          ]
+        },
+        {
+          "title": "Colour",
+          "values": [
+            "Black",
+            "Yellow"
+          ]
+        }
+      ]
+    }
+  ]
 }
 ```
 
@@ -46,24 +95,7 @@ Get list of items in one category.
 |order|String|false|Can be _ASC_ or _DESC_. Default _ASC_|
 |category_id|Integer|true|Id of a category|
 
-Response:
-```
-{
-    "status": "ok",
-    "result": [
-        {
-            "id": 3,
-            "title": "Рубашка поло",
-            "price": 900,
-            "image_link": "/public/items/3.jpg",
-            "category": {
-                "id": 1,
-                "title": "Одежда"
-            }
-        }
-    ]
-}
-```
+Response is the same as for GetItems
 
 ### GetItem
 Get info about an item.
@@ -140,11 +172,11 @@ Response:
     "status": "ok",
     "result": [
         {
-            "_id": "576e87479c0541471c395a97",
+            "id": 1,
             "title": "Участие в соревновании",
             "type": "permanent",
             "category": {
-                "_id": "576e87479c0541471c395a94",
+                "id": 2,
                 "title": "Спортивное направление"
             },
             "price": 100
@@ -173,11 +205,11 @@ Response:
     "status": "ok",
     "result": [
         {
-            "_id": "576e87479c0541471c395a97",
+            "id": 1,
             "title": "Участие в соревновании",
             "type": "permanent",
             "category": {
-                "_id": "576e87479c0541471c395a94",
+                "id": 2,
                 "title": "Спортивное направление"
             },
             "price": 100
@@ -207,7 +239,7 @@ Response:
   "status": "ok",
   "result": [
         {
-            "_id": "576e87479c0541471c395a94",
+            "id": 1,
             "title": "Спортивное направление"
         },
         {
