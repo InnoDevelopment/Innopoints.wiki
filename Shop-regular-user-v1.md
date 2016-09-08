@@ -9,6 +9,7 @@ In case of not joint purchase contributors field equals null.
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |user_token|String|true|Authorization token of the account|
+
 Body parameters:
 ```
 {
@@ -46,7 +47,8 @@ Response:
 ```
 
 ### UpdateContributorDecision
-Possible only for orders with status 'waiting_to_process'
+Possible only for orders with status 'waiting_to_process'.
+
 |Method | Address|
 |---|---|
 |POST|/api/v1/points/accounts/:user_token/orders/:order_id/contributors/:action|
@@ -68,7 +70,8 @@ Response:
 ```
 
 ### DeleteOrder
-Possible only for 'in_process' and 'waiting_to_process' orders
+Possible only for 'in_process' and 'waiting_to_process' orders.
+
 |Method | Address|
 |---|---|
 |DELETE|/api/v1/points/accounts/:user_token/orders/:order_id|
