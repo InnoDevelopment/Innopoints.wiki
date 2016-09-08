@@ -1,7 +1,8 @@
 ### CreateOrder
 In case of joint purchase items array has to contain only one item. Also contributors array has to contain at least two people and one of them has to be the author of the order.
-In case of not joint purchase contributors field equals null
-|Method | Address|
+In case of not joint purchase contributors field equals null.
+
+|Method|Address|
 |---|---|
 |POST|/api/v1/points/accounts/:user_token/orders|
 
