@@ -16,7 +16,7 @@ Response:
 {
   result: [
     {
-      _id: 123,
+      id: 123,
       owner: 12, // user id in accounts microservice
       points_amount: 100
     },
@@ -44,7 +44,7 @@ Response:
 ```
 {
   result: {
-    _id: 23,
+    id: 23,
     owner: 12, // user id in accounts microservice
     points_amount: 100
   },
@@ -53,7 +53,7 @@ Response:
 ```
 
 ### UpdateAccount
-Update innopoints account. For now it is possible to update only _points amount_.
+Update innopoints account. For now it is possible to update only _points amount_. Creates transaction.
 
 |Method | Address|
 |---|---|
@@ -96,22 +96,35 @@ Get list of applications with particular status
 Response:
 ```
 {
-    "status": "ok",
-    "result": [
+  "status": "ok",
+  "result": [
+    {
+      "id": 3,
+      "type": "personal",
+      "author": "1",
+      "comment": "",
+      "status": "rejected",
+      "creation_date": "2016-09-07 19:56:04 +0300",
+      "work": [
         {
-            "_id": "577f604d0000000000000000",
-            "author": {
-                "id": "5777b5cb9c054113671c1d1d",
-                "uis_id": 1
-            },
-            "type": "personal",
-            "status": "approved",
-            "creation_date": "2016-07-08 08:11:57 UTC"
-        },
-        {
-
+          "activity": {
+            "id": 1,
+            "title": "Activity 1",
+            "type": "hourly",
+            "price": 100,
+            "category": {
+              "id": 1,
+              "title": "Category 1"
+            }
+          },
+          "actor": "1",
+          "amount": null,
+          "total_price": 0
         }
-    ]
+      ],
+      "files": []
+    }
+  ]
 }
 ```
 
@@ -130,43 +143,20 @@ Body parameters:
 ```
 {
   application: {
-    type: 'group', // Can be only group for administrators.
-    // If type = 'group' then 'personal' field equals null
-    personal: null,
-    group: {
-      work: [
+    type: 'personal', //'group'
+    work: [
+
         {
-        actor: 1, // id of user in accounts microservice  
-        activity: { 
-            _id: '576a9dcc9c05411ca409cc88',
-            title: 'Волонтер мероприятия',
-            type: 'hourly', 
-            category: {
-                _id: '576a9dcc9c05411ca213112',
-                title: 'Волонтерство'
-            },
-            price: 100
-        },
-        amount: 3, # null for permanent activities
-        total_price: 300
-        },
-        {
-          ...
-        },
-        {
-          ...
-        }
-      ]
-    },
-    files: [  // Empty or contains files
-      {
-        filename: 'weather-1.jpg',
-        tempfile: '#<Tempfile:/tmp/RackMultipart20160624-29189-m0ztz3.jpg>',
-        type: 'image/jpeg',
-        head: 'Content-Disposition: form-data; name=\"test_file\"; filename=\"weather-1.jpg\"\r\nContent-Type: image/jpeg\r\n"'
-      }
+              actor: 1, // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
+              activity_id: 1 // id of activity
+              amount: 3, # null for permanent activities
+          },
+          {
+            ...
+          }
+
     ],
-    comment: ''
+    comment: ""
   }
 }
 ```
@@ -175,7 +165,7 @@ Reponse:
 {
     "status": "ok",
     "result": {
-        "_id": "577f6b7c0000000000000000"
+        "id": "1"
     }
 }
 ```
@@ -196,29 +186,30 @@ Response:
 {
     "status": "ok",
     "result": {
-        "type": "personal",
-        "personal": {
-            "work": {
-                "activity": {
-                    "_id": "576e87479c0541471c395a97",
-                    "title": "Первое место",
-                    "type": "permanent",
-                    "category": {
-                        "_id": "576e87479c0541471c395a00",
-                        "title": "Sport"
-                    },
-                    "price": 100
-                },
-                "amount": null
+      "id": 3,
+      "type": "personal",
+      "author": "1",
+      "comment": "",
+      "status": "rejected",
+      "creation_date": "2016-09-07 19:56:04 +0300",
+      "work": [
+        {
+          "activity": {
+            "id": 1,
+            "title": "Activity 1",
+            "type": "hourly",
+            "price": 100,
+            "category": {
+              "id": 1,
+              "title": "Category 1"
             }
-        },
-        "group": null,
-        "files": [],
-        "comment": "Some comment",
-        "author": 1,
-        "creation_date": "2016-07-08 08:11:57 UTC",
-        "status": "rejected",
-        "_id": "577f604d0000000000000000"
+          },
+          "actor": "1",
+          "amount": null,
+          "total_price": 0
+        }
+      ],
+      "files": []
     }
 }
 ```
@@ -239,32 +230,20 @@ Body parameters:
 ```
 {
   application: {
-        personal: {
-            work: {
-                activity: {
-                    _id: '576a9dcc9c05411ca409cc88',
-                    title: 'Волонтер мероприятия',
-                    type: 'hourly',
-                    category: {
-                      _id: 'some id',
-                      title: 'Волонтерство'
-                    },
-                    price: 100
-                },
-                amount: 4, # null for permanent activity
-            }
-        },
-        group: null,
-        files: [
-            {
-                filename: 'newfile.jpg',
-                tempfile: '#<Tempfile:/tmp/RackMultipart20160624-29189-m0ztz3.jpg>',
-                type: 'image/jpeg',
-                head: 'Content-Disposition: form-data; name=\"test_file\"; filename=\"weather-1.jpg\"\r\nContent-Type: image/jpeg\r\n"'
-            }
-        ],
-        comment: 'Some new comment'
-    }
+    type: 'personal', //'group'
+    work: [
+
+        {
+              actor: 1, // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
+              activity_id: 1 // id of activity
+              amount: 3, # null for permanent activities
+          },
+          {
+            ...
+          }
+
+    ],
+    comment: ""
   }
 }
 ```
@@ -273,7 +252,7 @@ Response:
 ```
 {
   result: {
-    _id: 123 // Application id
+    id: 123 // Application id
   },
   status: 'ok'
 }
@@ -297,7 +276,7 @@ Response:
 {
     "status": "ok",
     "result": {
-        "_id": "577f6bef0000000000000000"
+        "id": "1"
     }
 }
 ```
