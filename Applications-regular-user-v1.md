@@ -215,7 +215,7 @@ Body request parameters:
   application: {
     type: 'personal', //'group'
     work: [
-      {
+      
         {
               actor: 1, // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
               activity_id: 1 // id of activity
@@ -224,7 +224,7 @@ Body request parameters:
           {
             ...
           }
-      }
+      
     ],
     comment: ""
   }
