@@ -263,6 +263,7 @@ Response:
 ``` 
 {
   result: {
+    id: 1,
     owner: id, // id of user account in accounts microservice
     type: '', // student/admin
     points_amount: 100 // only for students
@@ -306,57 +307,20 @@ Body request parameters:
 ```
 {
   application: {
-    type: 'personal', // Can be only group or personal.
-    // Fields personal and group depends on type of application.
-    // If type = 'personal' then 'group' field equals null
-    // If type = 'group' then 'personal' field equals null
-    personal: {
-      work: {  
-        activity: { 
-            _id: '576a9dcc9c05411ca409cc88',
-            title: 'Волонтер мероприятия',
-            type: 'hourly', 
-            category: {
-                _id: '576a9dcc9c05411ca213112',
-                title: 'Волонтерство'
-            },
-            price: 100
-        },
-        amount: 3, # null for permanent activities
-        total_price: 300
-      }
-    },
-    group: {
-      work: [
-             {
-        actor: 1, // id of user in accounts microservice  
-        activity: { 
-            _id: '576a9dcc9c05411ca409cc88',
-            title: 'Волонтер мероприятия',
-            type: 'hourly', 
-            category: {
-                _id: '576a9dcc9c05411ca213112',
-                title: 'Волонтерство'
-            },
-            price: 100
-        },
-        amount: 3, # null for permanent activities
-        total_price: 300
-        },
-        {
-          ...
-        }
-      ]
-    },
-    files: [  // Empty or contains files 
+    type: 'personal', //'group'
+    work: [
       {
-        filename: 'weather-1.jpg',
-        tempfile: '#<Tempfile:/tmp/RackMultipart20160624-29189-m0ztz3.jpg>',
-        type: 'image/jpeg',
-        head: 'Content-Disposition: form-data; name=\"test_file\"; filename=\"weather-1.jpg\"\r\nContent-Type: image/jpeg\r\n"'
+        {
+              actor: 1, // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
+              activity_id: 1 // id of activity
+              amount: 3, # null for permanent activities
+          },
+          {
+            ...
+          }
       }
     ],
-    commentary: ''
+    comment: ""
   }
 }
 ```
@@ -364,7 +328,7 @@ Response:
 ```
 {
   result: {
-    _id: 123 // id of application
+    id: 123 // id of application
   },
   status: 'ok'
 }
@@ -386,19 +350,82 @@ Response:
 
 ```
 {
-  result: [
+  "status": "ok",
+  "result": [
     {
-      _id: 1, // id of application
-      author: 1 // id of user in accounts microservice
-      type: 'personal',
-      status: 'in_process',
-      creation_date: '2016-06-24 11:03:01 UTC'
+      "id": 4,
+      "type": "personal",
+      "author": "1",
+      "comment": "",
+      "status": "approved",
+      "creation_date": "2016-09-07 19:56:16 +0300",
+      "work": [
+        {
+          "activity": {
+            "id": 1,
+            "title": "Activity 1",
+            "type": "hourly",
+            "price": 100,
+            "category": {
+              "id": 1,
+              "title": "Category 1"
+            }
+          },
+          "actor": "1",
+          "amount": 2,
+          "total_price": 200
+        }
+      ],
+      "files": [
+        {
+          "id": 1,
+          "filename": "top.jpg",
+          "type": "jpg"
+        }
+      ]
     },
     {
-      ...
+      "id": 5,
+      "type": "group",
+      "author": "1",
+      "comment": "",
+      "status": "approved",
+      "creation_date": "2016-09-07 19:56:21 +0300",
+      "work": [
+        {
+          "activity": {
+            "id": 1,
+            "title": "Activity 1",
+            "type": "hourly",
+            "price": 100,
+            "category": {
+              "id": 1,
+              "title": "Category 1"
+            }
+          },
+          "actor": "1",
+          "amount": 2,
+          "total_price": 200
+        },
+        {
+          "activity": {
+            "id": 2,
+            "title": "Activity 2",
+            "type": "permanent",
+            "price": 200,
+            "category": {
+              "id": 2,
+              "title": "Category 2"
+            }
+          },
+          "actor": "3",
+          "amount": null,
+          "total_price": 200
+        }
+      ],
+      "files": []
     }
-  ],
-  status: 'ok'
+  ]
 }
 ```
 
@@ -415,26 +442,7 @@ Response:
 |limit|Integer|false|total number of applications to return|
 |status|String|true|Can be 'in_process', 'rejected', 'rework', 'approved'|
 
-Response:
-
-```
-{
-  result: [
-    {
-      _id: 1, // id of application
-      author: 1 // id of user in accounts microservice
-      type: 'personal',
-      status: 'in_process',
-      creation_date: '2016-06-24 11:03:01 UTC'
-    },
-    {
-      ...
-    }
-  ],
-  status: 'ok'
-}
-```
-
+Response is the same as for GetAllUsersApplications
 ### GetParticularUserApplication
 
 |Method | Address|
@@ -447,60 +455,48 @@ Response:
 |application_id|String|true|Id of application|
 
 Response:
-
 ```
 {
-  result: {
-    "status": "ok",
-    "result": {
-        "type": "personal",
-        "personal": {
-            "work": {
-                "activity": {
-                    "_id": "576a9dcc9c05411ca409cc88",
-                    "title": "Волонтер мероприятия",
-                    "type": "hourly",
-                    "category": {
-                        "_id": "some id",
-                        "title": "Волонтерство"
-                    },
-                    "price": 100
-                },
-                "amount": 3,
-                "total_price": 300
-            }
+  "status": "ok",
+  "result": {
+    "id": 3,
+    "type": "personal",
+    "author": "1",
+    "comment": "",
+    "status": "rejected",
+    "creation_date": "2016-09-07 19:56:04 +0300",
+    "work": [
+      {
+        "activity": {
+          "id": 1,
+          "title": "Activity 1",
+          "type": "hourly",
+          "price": 100,
+          "category": {
+            "id": 1,
+            "title": "Category 1"
+          }
         },
-        "group": null,
-        "files": [
-            {
-                "filename": "file.jpg",
-                "type": "image/jpeg",
-                "_id": "576d13650000000000000000.jpg",
-                "download_link": "/points/api/v1/accounts/test/applications/576d13650000000000000000/files/576d13650000000000000000.jpg"
-            }
-        ],
-        "commentary": "Some comment",
-        "creation_date": "2016-06-24 11:03:01 UTC",
-        "status": "in_process",
-        "_id": "576d13650000000000000000"
-    }
+        "actor": "1",
+        "amount": null,
+        "total_price": 0
+      }
+    ],
+    "files": []
   }
-}
 ```
-
 ### GetFile
 Link to download a file
 
 |Method | Address|
 |---|---|
-|GET|/api/v1/points/accounts/:user_token/applications/:application_id/files/:file_id|
+|GET|/api/v1/points/accounts/:user_token/files/:file_id|
 
 
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |user_token|String|true|Authorization token of the account|
-|application_id|String|true|Id of application|
-|file_id|String|true|Id of file|
+|file_id|Integer|true|Id of file|
 
 ### UpdateApplication
 It is not possible to change type of application and therefore parameters corresponding to another type of application
@@ -518,32 +514,19 @@ It is not possible to change type of application and therefore parameters corres
 Body parameters:
 ```
 {
-      personal: {
-          work: {
-              activity: {
-                  _id: '576a9dcc9c05411ca409cc88',
-                  title: 'Волонтер мероприятия',
-                  type: 'permanent',
-                  category: {
-                    _id: 'some id',
-                    title: 'Волонтерство'
-                  },
-                  price: 100
-              },
-              amount: 4, # null for permanent activity
-              total_price: 400
-          }
-      },
-      group: nil,
-      files: [
+  application: {
+    type: 'personal', //'group'
+    work: [
           {
-              filename: 'newfile.jpg',
-              tempfile: '#<Tempfile:/tmp/RackMultipart20160624-29189-m0ztz3.jpg>',
-              type: 'image/jpeg',
-              head: 'Content-Disposition: form-data; name=\"test_file\"; filename=\"weather-1.jpg\"\r\nContent-Type: image/jpeg\r\n"'
+              actor: 1, // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
+              activity_id: 1 // id of activity
+              amount: 3, # null for permanent activities
+          },
+          {
+            ...
           }
-      ],
-      commentary: 'Some new comment'
+    ],
+    comment: ""
   }
 }
 ```
@@ -551,7 +534,7 @@ Response:
 ```
 {
   result: {
-    _id: 123 // Application id
+    id: 123 // Application id
   },
   status: 'ok'
 }
