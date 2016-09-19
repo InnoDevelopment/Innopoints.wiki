@@ -14,7 +14,7 @@ Response:
 {
   result: {
     id: 1,
-    owner: id, // id of user account in accounts microservice
+    owner: '57c197fc636b0300057ddad2', // id of user account in accounts microservice
     type: '', // student/admin
     points_amount: 100 // only for students
   },
@@ -36,7 +36,7 @@ Response:
 ``` 
 {
   result: {
-    owner: id, // id of user account in accounts microservice
+    owner: '57c197fc636b0300057ddad2', // id of user account in accounts microservice
     points_amount: 0
   },
   status: 'ok'
@@ -61,7 +61,7 @@ Body request parameters:
     work: [
       
         {
-              actor: 1, // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
+              actor: '57c197fc636b0300057ddad2', // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
               activity_id: 1 // id of activity
               amount: 3, # null for permanent activities
           },
@@ -105,7 +105,7 @@ Response:
     {
       "id": 4,
       "type": "personal",
-      "author": "1",
+      "author": '57c197fc636b0300057ddad2',
       "comment": "",
       "status": "approved",
       "creation_date": "2016-09-07 19:56:16 +0300",
@@ -121,7 +121,7 @@ Response:
               "title": "Category 1"
             }
           },
-          "actor": "1",
+          "actor": '57c197fc636b0300057ddad2',
           "amount": 2,
           "total_price": 200
         }
@@ -137,7 +137,7 @@ Response:
     {
       "id": 5,
       "type": "group",
-      "author": "1",
+      "author": '57c197fc636b0300057ddad2',
       "comment": "",
       "status": "approved",
       "creation_date": "2016-09-07 19:56:21 +0300",
@@ -153,7 +153,7 @@ Response:
               "title": "Category 1"
             }
           },
-          "actor": "1",
+          "actor": '57c197fc636b0300057ddad2',
           "amount": 2,
           "total_price": 200
         },
@@ -168,7 +168,7 @@ Response:
               "title": "Category 2"
             }
           },
-          "actor": "3",
+          "actor": '57c197fc636b0300057ddad1',
           "amount": null,
           "total_price": 200
         }
@@ -211,7 +211,7 @@ Response:
   "result": {
     "id": 3,
     "type": "personal",
-    "author": "1",
+    "author": '57c197fc636b0300057ddad2',
     "comment": "",
     "status": "rejected",
     "creation_date": "2016-09-07 19:56:04 +0300",
@@ -227,7 +227,7 @@ Response:
             "title": "Category 1"
           }
         },
-        "actor": "1",
+        "actor": '57c197fc636b0300057ddad2',
         "amount": null,
         "total_price": 0
       }
@@ -279,7 +279,7 @@ Body parameters:
     type: 'personal', //'group'
     work: [
           {
-              actor: 1, // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
+              actor: '57c197fc636b0300057ddad2', // id of user in accounts microservice. Has to be the same as id of user with :token if type personal
               activity_id: 1 // id of activity
               amount: 3, # null for permanent activities
           },
