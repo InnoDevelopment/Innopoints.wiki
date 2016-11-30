@@ -69,6 +69,51 @@ Response:
 }
 ```
 
+### GetOrder
+
+|Method | Address|
+|---|---|
+|GET|/api/v1/points/accounts/:user_token/orders/:order_id|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|order_id|Integer|true|Id of an order|
+
+Response:
+```
+{
+  "status": "ok",
+  "result": {
+    "id": 2,
+    "status": "in_process",
+    "creation_date": 1476887949,
+    "is_joint_purchase": false,
+    "total_price": 900,
+    "items": [
+      {
+        "id": 1,
+        "title": "Polo shirt",
+        "amount": 1,
+        "category": {
+          "id": 1,
+          "title": "Clothes"
+        },
+        "price": 900,
+        "properties": {
+          "Size": "S",
+          "Colour": "Black"
+        }
+      }
+    ],
+    "author": {
+        "id": "57c197fc636b0300057ddad2",
+        "username": "uis username"
+    }
+  }
+}
+```
+
 ### DeleteOrder
 Possible only for 'in_process' and 'waiting_to_process' orders.
 
@@ -102,6 +147,52 @@ Response:
 |---|---|---|---|
 |user_token|String|true|Authorization token of the account|
 |status|String|true|Can be 'in_process', 'approved', 'rejected', 'waiting_to_process'|
+
+Response:
+```
+{
+  "status": "ok",
+  "result": [
+    {
+      "id": 2,
+      "author": {
+          "id": "user id",
+          "username: "uis username"
+      },
+      "status": "in_process",
+      "creation_date": 1476887949,
+      "is_joint_purchase": false,
+      "total_price": 900,
+      "items": [
+        {
+          "id": 1,
+          "title": "Polo shirt",
+          "amount": 1,
+          "category": {
+            "id": 1,
+            "title": "Clothes"
+          },
+          "price": 900,
+          "properties": {
+            "Size": "S",
+            "Colour": "Black"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+### GetListOfOrders 
+
+|Method | Address|
+|---|---|
+|GET|/api/v1/points/accounts/:user_token/orders|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
 
 Response:
 ```
