@@ -17,61 +17,58 @@ Response:
   "status": "ok",
   "result": [
     {
-      "status": "ok",
-      "result": {
-        "combinations": [
-          {
-            "id": 1,
-            "quantity": 0,
-            "options": {
-              "Size": "S",
-              "Colour": "Black"
-            }
-          },
-          {
-            "id": 2,
-            "quantity": 2,
-            "options": {
-              "Size": "M",
-              "Colour": "Black"
-            }
-          },
-          {
-            "id": 3,
-            "quantity": 2,
-            "options": {
-              "Size": "S",
-              "Colour": "Yellow"
-            }
-          },
-          {
-            "id": 4,
-            "quantity": 2,
-            "options": {
-              "Size": "M",
-              "Colour": "Yellow"
-            }
-          }
-        ],
-        "category": {
+      "combinations": [
+        {
           "id": 1,
-          "title": "Clothes"
+          "quantity": 0,
+          "options": {
+            "Size": "S",
+            "Colour": "Black"
+          }
         },
-        "title": "Polo shirt",
-        "image_link": "/public/items/1.jpg",
-        "id": 1,
-        "price": 900,
-        "possible_joint_purchase": false,
-        "options": {
-          "Size": [
-            "M",
-            "S"
-          ],
-          "Colour": [
-            "Black",
-            "Yellow"
-          ]
+        {
+          "id": 2,
+          "quantity": 2,
+          "options": {
+            "Size": "M",
+            "Colour": "Black"
+          }
+        },
+        {
+          "id": 3,
+          "quantity": 2,
+          "options": {
+            "Size": "S",
+            "Colour": "Yellow"
+          }
+        },
+        {
+          "id": 4,
+          "quantity": 2,
+          "options": {
+            "Size": "M",
+            "Colour": "Yellow"
+          }
         }
+      ],
+      "category": {
+        "id": 1,
+        "title": "Clothes"
+      },
+      "title": "Polo shirt",
+      "image_link": "/public/items/1.jpg",
+      "id": 1,
+      "price": 900,
+      "possible_joint_purchase": false,
+      "options": {
+        "Size": [
+          "M",
+          "S"
+        ],
+        "Colour": [
+          "Black",
+          "Yellow"
+        ]
       }
     }
   ]
