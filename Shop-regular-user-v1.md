@@ -91,3 +91,50 @@ Response:
 }
 
 ```
+
+### GetListOfOrdersWithStatus
+
+|Method | Address|
+|---|---|
+|GET|/api/v1/points/accounts/:user_token/orders/:status|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|user_token|String|true|Authorization token of the account|
+|status|String|true|Can be 'in_process', 'approved', 'rejected', 'waiting_to_process'|
+
+Response:
+```
+{
+  "status": "ok",
+  "result": [
+    {
+      "id": 2,
+      "author": {
+          "id": "user id",
+          "username: "uis username"
+      },
+      "status": "in_process",
+      "creation_date": 1476887949,
+      "is_joint_purchase": false,
+      "total_price": 900,
+      "items": [
+        {
+          "id": 1,
+          "title": "Polo shirt",
+          "amount": 1,
+          "category": {
+            "id": 1,
+            "title": "Clothes"
+          },
+          "price": 900,
+          "properties": {
+            "Size": "S",
+            "Colour": "Black"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
