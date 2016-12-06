@@ -259,7 +259,7 @@ Response:
 ```
 
 ### ChangeApplicationStatus
-It is possible to change status of _in_process_ application
+It is possible to change status of _in_process_ application. 
 
 |Method | Address|
 |---|---|
@@ -270,6 +270,8 @@ It is possible to change status of _in_process_ application
 |admin_token|String|true|administrator token in accounts microservice|
 |application_id|String|true|id of an application|
 |action|String|true|Can be _reject_, _approve_, _to_rework_ |
+
+In case of _to_rework_ action it is possible to send ```comment``` parameter in the body.
 
 Response:
 ```
