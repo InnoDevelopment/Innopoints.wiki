@@ -107,8 +107,9 @@ Response:
       "type": "personal",
       "author": '57c197fc636b0300057ddad2',
       "comment": "",
-      "status": "approved",
+      "status": "rework",
       "creation_date": "2016-09-07 19:56:16 +0300",
+      "rework_comment": "Some comment", // Only if the status == "rework". Can be null or a string.
       "work": [
         {
           "activity": {
@@ -215,6 +216,7 @@ Response:
     "comment": "",
     "status": "rejected",
     "creation_date": "2016-09-07 19:56:04 +0300",
+    "rework_comment": "Some comment", // If the status == "rework". Can be null or a string.
     "work": [
       {
         "activity": {
