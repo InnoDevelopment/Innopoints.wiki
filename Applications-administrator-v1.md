@@ -90,7 +90,7 @@ Response:
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |admin_token|String|true|Authorization token of the admin|
-|admin_token|Integer|true|Id of an account|
+|account_id|Integer|true|Id of an account|
 |skip|Integer|false|number of applications to skip|
 |limit|Integer|false|total number of applications to return|
 
