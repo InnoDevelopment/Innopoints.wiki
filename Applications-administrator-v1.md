@@ -81,6 +81,104 @@ Response:
 }
 ```
 
+### GetAllUserApplications
+
+|Method | Address|
+|---|---|
+|GET|/api/v1/points/admin/:admin_token/accounts/:account_id/applications|
+
+|Url parameter|Type|Required|Description|
+|---|---|---|---|
+|admin_token|String|true|Authorization token of the admin|
+|admin_token|Integer|true|Id of an account|
+|skip|Integer|false|number of applications to skip|
+|limit|Integer|false|total number of applications to return|
+
+Response:
+
+```
+{
+  "status": "ok",
+  "result": [
+    {
+      "id": 4,
+      "type": "personal",
+      "author": '57c197fc636b0300057ddad2',
+      "comment": "",
+      "status": "rework",
+      "creation_date": "2016-09-07 19:56:16 +0300",
+      "rework_comment": "Some comment", // Only if the status == "rework". Can be null or a string.
+      "work": [
+        {
+          "activity": {
+            "id": 1,
+            "title": "Activity 1",
+            "type": "hourly",
+            "price": 100,
+            "category": {
+              "id": 1,
+              "title": "Category 1"
+            }
+          },
+          "actor": '57c197fc636b0300057ddad2',
+          "amount": 2,
+          "total_price": 200
+        }
+      ],
+      "files": [
+        {
+          "id": 1,
+          "filename": "top.jpg",
+          "type": "jpg"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "group",
+      "author": '57c197fc636b0300057ddad2',
+      "comment": "",
+      "status": "approved",
+      "creation_date": "2016-09-07 19:56:21 +0300",
+      "work": [
+        {
+          "activity": {
+            "id": 1,
+            "title": "Activity 1",
+            "type": "hourly",
+            "price": 100,
+            "category": {
+              "id": 1,
+              "title": "Category 1"
+            }
+          },
+          "actor": '57c197fc636b0300057ddad2',
+          "amount": 2,
+          "total_price": 200
+        },
+        {
+          "activity": {
+            "id": 2,
+            "title": "Activity 2",
+            "type": "permanent",
+            "price": 200,
+            "category": {
+              "id": 2,
+              "title": "Category 2"
+            }
+          },
+          "actor": '57c197fc636b0300057ddad1',
+          "amount": null,
+          "total_price": 200
+        }
+      ],
+      "files": []
+    }
+  ]
+}
+```
+
+
 ### GetApplicationsWithStatus
 Get list of applications with particular status
 
@@ -282,4 +380,3 @@ Response:
     }
 }
 ```
-
