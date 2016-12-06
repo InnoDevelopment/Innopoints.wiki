@@ -203,6 +203,7 @@ Response:
       "comment": "",
       "status": "rejected",
       "creation_date": "2016-09-07 19:56:04 +0300",
+      "rework_comment": "Some comment", // If status == "rework". Can be null or a string.
       "work": [
         {
           "activity": {
