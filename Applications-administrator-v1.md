@@ -11,6 +11,7 @@ Get list of accounts
 |admin_token|String|true|administrator token in accounts microservice|
 |skip|Integer|false|number of records to skip|
 |limit|Integer|false|number of records to limit|
+
 Response:
 ```
 {
