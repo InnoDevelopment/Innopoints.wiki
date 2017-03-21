@@ -70,7 +70,11 @@ Body request parameters:
           }
       
     ],
-    comment: ""
+    comment: "",
+    files: [ // Array of files ids. Can be empty. 
+      1,
+      2
+    ]
   }
 }
 ```
@@ -237,29 +241,6 @@ Response:
     "files": []
   }
 ```
-### GetFile
-Link to download a file
-
-|Method | Address|
-|---|---|
-|GET|/api/v1/points/accounts/:user_token/files/:file_id|
-
-|Url parameter|Type|Required|Description|
-|---|---|---|---|
-|user_token|String|true|Authorization token of the account|
-|file_id|Integer|true|Id of file|
-
-### DeleteFile
-Link to delete a file
-
-|Method | Address|
-|---|---|
-|DELETE|/api/v1/points/accounts/:user_token/files/:file_id|
-
-|Url parameter|Type|Required|Description|
-|---|---|---|---|
-|user_token|String|true|Authorization token of the account|
-|file_id|Integer|true|Id of file|
 
 ### UpdateApplication
 It is not possible to change type of application and therefore parameters corresponding to another type of application
@@ -289,7 +270,8 @@ Body parameters:
             ...
           }
     ],
-    comment: ""
+    comment: "",
+    files: [], // Array of files ids.
   }
 }
 ```
