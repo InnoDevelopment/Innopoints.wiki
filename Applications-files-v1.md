@@ -30,7 +30,7 @@ Downloads uploaded file.
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |token|String|true|user token in accounts microservice|
-|file_id|Integer|true|Id of an file|
+|file_id|Integer|true|Id of a file|
 
 Response:
 ```
@@ -49,7 +49,7 @@ Delete uploaded file.
 |Url parameter|Type|Required|Description|
 |---|---|---|---|
 |token|String|true|user token in accounts microservice|
-|file_id|Integer|true|Id of an file|
+|file_id|Integer|true|Id of a file|
 
 Response:
 ```
