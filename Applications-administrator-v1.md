@@ -54,7 +54,7 @@ Response:
 ```
 
 ### UpdateAccount
-Update innopoints account. For now it is possible to update only _points amount_. Creates transaction.
+Update innopoints account. For now it is possible to update only _points amount_. Allows to _increase_ or _decrease_ points amount of an account. It is not possible to withdraw more points than an account has. 
 
 |Method | Address|
 |---|---|
@@ -68,7 +68,8 @@ Update innopoints account. For now it is possible to update only _points amount_
 Body parameters:
 ```
 {
-  points_amount: 200 // new points amount
+  points_amount: 200, // new points amount
+  action: 'increase' // 'decrease'
 }
 ```
 
@@ -129,8 +130,7 @@ Response:
       "files": [
         {
           "id": 1,
-          "filename": "top.jpg",
-          "type": "jpg"
+          "filename": "top.jpg"
         }
       ]
     },
@@ -173,7 +173,12 @@ Response:
           "total_price": 200
         }
       ],
-      "files": []
+      "files": [
+        {
+          "id": 1,
+          "filename": "top.jpg"
+        }
+      ]
     }
   ]
 }
@@ -222,7 +227,12 @@ Response:
           "total_price": 0
         }
       ],
-      "files": []
+      "files": [
+        {
+          "id": 1,
+          "filename": "top.jpg"
+        }
+      ]
     }
   ]
 }
@@ -256,7 +266,11 @@ Body parameters:
           }
 
     ],
-    comment: ""
+    comment: "",
+    files: [ // Array of ids 
+        1,
+        2
+    ]
   }
 }
 ```
@@ -309,7 +323,12 @@ Response:
           "total_price": 0
         }
       ],
-      "files": []
+      "files": [
+        {
+          "id": 1,
+          "filename": "top.jpg"
+        }
+      ]
     }
 }
 ```
@@ -343,7 +362,10 @@ Body parameters:
           }
 
     ],
-    comment: ""
+    comment: "",
+    files: [ // Array of ids
+        1
+    ]
   }
 }
 ```
