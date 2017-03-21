@@ -8,6 +8,6 @@ Applications
 * [Administrator methods](https://github.com/InnoDevelopment/Innopoints/wiki/Applications-administrator-v1)
 
 Shop
-* [General methods] (https://github.com/InnoDevelopment/Innopoints/wiki/Shop-general-v1)
-* [Regular user methods] (https://github.com/InnoDevelopment/Innopoints/wiki/Shop-regular-user-v1)
-* [Administrator methods] (https://github.com/InnoDevelopment/Innopoints/wiki/Shop-administrator-v1)
+* [General methods](https://github.com/InnoDevelopment/Innopoints/wiki/Shop-general-v1)
+* [Regular user methods](https://github.com/InnoDevelopment/Innopoints/wiki/Shop-regular-user-v1)
+* [Administrator methods](https://github.com/InnoDevelopment/Innopoints/wiki/Shop-administrator-v1)
