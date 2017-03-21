@@ -1,6 +1,6 @@
 ## Work with files methods
-### UploadFile
-Uploads file on the server. Maximum size of the file is _10Mb_.
+### UploadFiles
+Upload files on the server. Maximum size of the file is _10Mb_.
 
 |Method | Address|
 |---|---|
@@ -13,9 +13,10 @@ Uploads file on the server. Maximum size of the file is _10Mb_.
 Response:
 ```
 {
-  result: {
-    id: 1 // id of the file
-  },
+  result: [
+     1, // id of the file
+     2
+  ],
   status: 'ok'
 }
 ```
