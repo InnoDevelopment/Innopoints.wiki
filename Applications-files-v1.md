@@ -14,8 +14,10 @@ Response:
 ```
 {
   result: [
-     1, // id of the file
-     2
+     {
+       id: 1, // id of the file
+       filename: ''
+     }
   ],
   status: 'ok'
 }
